@@ -1,15 +1,66 @@
-<!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Esercizio Bootstrap Grid</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+nhaWdh" crossorigin="anonymous">
+    <style>
+        .row div[class^="col"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
 </head>
 <body>
-    <div class="row">
-  <div class="col-sm-6 col-lg-3" style="background-color:lavender;"> Sei </div>
-   <div class="col-sm-6 col-lg-3" style="background-color:lavenderblush;">un</div>
-   <div class="col-sm-12 col-lg-6" style="background-color:lavender;">baluba</div>
- </div>
+    <div class="container mt-4">
+        <h2>Esercizio 1: Struttura a 6/6 (sm) e 3/3/6 (lg)</h2>
+        <p>Verifica il comportamento ridimensionando la finestra del browser.</p>
+        <div class="row">
+            <div class="col-sm-6 col-lg-3" style="background-color:lavender;"> Sei </div>
+            <div class="col-sm-6 col-lg-3" style="background-color:lavenderblush;">un</div>
+            <div class="col-sm-12 col-lg-6" style="background-color:lavender;">baluba</div>
+        </div>
+        <div class="mt-3 mb-4">
+            <p>
+                * **Schermi Piccoli (>= 576px, 'sm'):** Le prime due colonne occupano 6/12 ognuna e stanno sulla stessa riga. La terza colonna va a capo (12/12).
+                * **Schermi Grandi (>= 992px, 'lg'):** Le colonne occupano 3/12, 3/12 e 6/12 rispettivamente, e stanno tutte sulla stessa riga (3+3+6=12).
+                * **Schermi Extra Piccoli (< 576px):** Tutte le colonne occupano 12/12 (il default di Bootstrap) e vanno a capo.
+            </p>
+        </div>
+        <div class="row">
+            <div class="col-12" style="background-color:white; height: 30px; border: none; padding: 0;"></div>
+        </div>
+        <h2>Esercizio 2: Comportamento Avanzato Multi-Breakpoint</h2>
+        <p>Verifica il comportamento al ridimensionamento secondo la tabella richiesta.</p>
+        <div class="row">
+            <div class="col-12 col-sm-8 col-md-6 col-lg-3" style="background-color: #e6e6fa;">
+                Div 1
+            </div>
+            <div class="col-12 col-sm-4 col-md-6 col-lg-3" style="background-color: #fff0f5;">
+                Div 2
+            </div>
+            <div class="col-12 col-sm-4 col-md-6 col-lg-3" style="background-color: #e6e6fa;">
+                Div 3
+            </div>
+            <div class="col-12 col-sm-8 col-md-6 col-lg-3" style="background-color: #fff0f5;">
+                Div 4
+            </div>
+        </div>
+        <div class="mt-3 mb-4">
+            <p>
+                * **Schermi Extra Grandi (>= 1200px, 'xl' o 'xxl'):** Tutti i div hanno la dimensione **3** ($3 \times 4 = 12$). Stanno sulla stessa riga.
+                * **Schermi Grandi (992px <= Schermi < 1200px, 'lg'):** Tutti i div occupano 12/12. Vanno a capo (Non è specificato un breakpoint 'lg' diverso, quindi usiamo il default '12').
+                * **Schermi Medi (768px <= Schermi < 992px, 'md'):** Tutti i div occupano 12/12. Vanno a capo (Non è specificato un breakpoint 'md' diverso, quindi usiamo il default '12').
+                * **Schermi Piccoli (576px <= Schermi < 768px, 'sm'):** Comportamento **8 | 4 | 4 | 8**.
+                    * Div 1 e 2 (8+4=12) stanno sulla prima riga.
+                    * Div 3 e 4 (4+8=12) stanno sulla seconda riga.
+                * **Schermi Extra Piccoli (< 576px):** Tutti i div occupano **12/12** (il default, specificato dal `col-12`) e vanno a capo.
+            </p>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
 </html>
